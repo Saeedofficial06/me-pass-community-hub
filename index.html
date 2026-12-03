@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ME Pass Community Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#081321;color:#eef5ff}
+header{padding:22px 18px;background:#101f35;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold;color:#42d6cb}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+.lang{background:#42d6cb;color:#081321}
+.hero{text-align:center;padding:65px 20px 45px;background:linear-gradient(140deg,#102d4b,#123c49)}
+.hero h1{font-size:34px;margin:10px 0;color:#55e0d2}
+.hero p{color:#c5d7e8;line-height:1.7}
+.tag{color:#55e0d2;font-weight:bold}
+.container{max-width:900px;margin:auto;padding:25px 16px}
+h2{color:#55e0d2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#14263b;padding:20px;border-radius:14px;border:1px solid #29445b}
+.card h3{color:#55e0d2}
+.card p{color:#c3d1df;line-height:1.6}
+.card button{background:#42d6cb;color:#081321;margin-top:8px}
+.guide{display:none;background:#14263b;padding:22px;border-radius:14px;margin-top:20px;line-height:1.8}
+.guide.active{display:block}
+.guide button{background:#29445b;color:white}
+.notice{background:#263a43;padding:15px;border-left:4px solid #42d6cb;border-radius:8px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#a9bbca;background:#101f35}
+a{color:#55e0d2}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌍 ME PASS HUB</div>
+<button class="lang" onclick="toggleLang()">اردو / English</button>
+</header>
+
+<section class="hero">
+<div class="tag">META EARTH ECOSYSTEM</div>
+<h1 id="title">Welcome to ME Pass Community Hub</h1>
+<p id="subtitle">Your simple guide to understanding the Meta Earth ecosystem.</p>
+</section>
+
+<main class="container">
+<h2 id="explore">Explore Our Guides</h2>
+
+<div class="grid">
+<div class="card">
+<h3 id="c1">📝 ME Pass Guide</h3>
+<p id="p1">Learn about registration and getting started.</p>
+<button onclick="showGuide(1)" id="b1">Read Guide</button>
+</div>
+
+<div class="card">
+<h3 id="c2">🛡️ Advanced Verification</h3>
+<p id="p2">Understand account verification and security.</p>
+<button onclick="showGuide(2)" id="b2">Read Guide</button>
+</div>
+
+<div class="card">
+<h3 id="c3">💳 Wallet Guide</h3>
+<p id="p3">Learn about wallets and digital assets.</p>
+<button onclick="showGuide(3)" id="b3">Read Guide</button>
+</div>
+
+<div class="card">
+<h3 id="c4">👥 Referral Guide</h3>
+<p id="p4">Understand how referral programs work.</p>
+<button onclick="showGuide(4)" id="b4">Read Guide</button>
+</div>
+
+<div class="card">
+<h3 id="c5">🔐 Security Guide</h3>
+<p id="p5">Protect your account and avoid scams.</p>
+<button onclick="showGuide(5)" id="b5">Read Guide</button>
+</div>
+
+<div class="card">
+<h3 id="c6">🌐 About Meta Earth</h3>
+<p id="p6">Explore the Meta Earth ecosystem.</p>
+<button onclick="showGuide(6)" id="b6">Read Guide</button>
+</div>
+</div>
+
+<div class="guide" id="guide">
+<h2 id="guideTitle"></h2>
+<p id="guideText"></p>
+<div class="notice" id="notice"></div>
+<br>
+<button onclick="closeGuide()" id="back">← Back</button>
+</div>
+
+<h2 id="about">About Our Project</h2>
+<p id="aboutText" style="line-height:1.8;color:#c5d7e8">
+ME Pass Community Hub is an independent educational project designed to help users understand the Meta Earth ecosystem through simple guides in English and Urdu.
+</p>
+
+<div class="notice" id="warning">
+Security Reminder: Never share your password, private key or recovery phrase with anyone.
+</div>
+</main>
+
+<footer>
+<p>ME Pass Community Hub</p>
+<p>Independent Community Education Project</p>
+<p>© 2026 | Built by Saeedofficial06</p>
+</footer>
+
+<script>
+let urdu=false;
+const data={
+en:[
+"Welcome to ME Pass Community Hub",
+"Your simple guide to understanding the Meta Earth ecosystem.",
+"Explore Our Guides",
+"📝 ME Pass Guide","Learn about registration and getting started.",
+"🛡️ Advanced Verification","Understand account verification and security.",
+"💳 Wallet Guide","Learn about wallets and digital assets.",
+"👥 Referral Guide","Understand how referral programs work.",
+"🔐 Security Guide","Protect your account and avoid scams.",
+"🌐 About Meta Earth","Explore the Meta Earth ecosystem.",
+"Read Guide","About Our Project",
+"ME Pass Community Hub is an independent educational project designed to help users understand the Meta Earth ecosystem through simple guides in English and Urdu.",
+"Security Reminder: Never share your password, private key or recovery phrase with anyone.",
+"← Back"
+],
+ur:[
+"ME Pass کمیونٹی ہب میں خوش آمدید",
+"Meta Earth کو آسانی سے سمجھنے کے لیے آپ کا رہنما۔",
+"ہماری گائیڈز دیکھیں",
+"📝 ME Pass گائیڈ","رجسٹریشن اور شروعات کا طریقہ جانیں۔",
+"🛡️ ایڈوانس ویریفکیشن","اکاؤنٹ کی تصدیق اور سیکیورٹی سمجھیں۔",
+"💳 والیٹ گائیڈ","والیٹ اور ڈیجیٹل اثاثوں کے بارے میں جانیں۔",
+"👥 ریفرل گائیڈ","ریفرل پروگرام کے بارے میں سمجھیں۔",
+"🔐 سیکیورٹی گائیڈ","اپنا اکاؤنٹ محفوظ رکھیں اور فراڈ سے بچیں۔",
+"🌐 میٹا ارتھ کے بارے میں","Meta Earth کے نظام کو سمجھیں۔",
+"گائیڈ پڑھیں","ہمارے پروجیکٹ کے بارے میں",
+"ME Pass Community Hub ایک آزاد تعلیمی پروجیکٹ ہے جو آسان اردو اور انگریزی گائیڈز کے ذریعے صارفین کی رہنمائی کرتا ہے۔",
+"سیکیورٹی یاد دہانی: اپنا پاس ورڈ، پرائیویٹ کی یا ریکوری فریز کسی کے ساتھ شیئر نہ کریں۔",
+"← واپس"
+]
+};
+const guides=[
+["ME Pass Guide","ME Pass گائیڈ","Learn how to access ME Pass, understand its features and follow official registration instructions.","ME Pass تک رسائی، اس کے فیچرز اور آفیشل رجسٹریشن کے طریقے جانیں۔"],
+["Advanced Verification","ایڈوانس ویریفکیشن","Follow the official verification process and provide accurate information. Never share your verification codes.","آفیشل ویریفکیشن طریقہ اختیار کریں اور درست معلومات فراہم کریں۔ اپنا تصدیقی کوڈ کسی کو نہ دیں۔"],
+["Wallet Guide","والیٹ گائیڈ","Learn how to view your wallet address, check balances and understand Mainnet and Testnet.","اپنا والیٹ ایڈریس، بیلنس اور Mainnet و Testnet کا فرق سمجھیں۔"],
+["Referral Guide","ریفرل گائیڈ","Understand referral links, program rules and how to invite people responsibly.","ریفرل لنکس، پروگرام کے اصول اور لوگوں کو مدعو کرنے کا طریقہ جانیں۔"],
+["Security Guide","سیکیورٹی گائیڈ","Never share your seed phrase or private key. Verify official websites before connecting your wallet.","اپنی Seed Phrase یا Private Key کبھی کسی کو نہ دیں۔ والیٹ کنیکٹ کرنے سے پہلے ویب سائٹ کی تصدیق کریں۔"],
+["About Meta Earth","میٹا ارتھ کے بارے میں","Explore the ecosystem through official Meta Earth resources and developer documentation.","Meta Earth کے آفیشل وسائل اور Developer Documentation کے ذریعے اس نظام کو سمجھیں۔"]
+];
+function toggleLang(){
+urdu=!urdu;
+let d=urdu?data.ur:data.en;
+let ids=["title","subtitle","explore","c1","p1","c2","p2","c3","p3","c4","p4","c5","p5","c6","p6","b1","about","aboutText","warning","back"];
+ids.forEach((id,i)=>document.getElementById(id).textContent=d[i]);
+document.documentElement.lang=urdu?"ur":"en";
+document.body.dir=urdu?"rtl":"ltr";
+document.querySelector(".lang").textContent=urdu?"English":"اردو";
+}
+function showGuide(n){
+let g=guides[n-1];
+document.getElementById("guideTitle").textContent=urdu?g[1]:g[0];
+document.getElementById("guideText").textContent=urdu?g[3]:g[2];
+document.getElementById("notice").textContent=urdu?"مزید تفصیلات کے لیے Meta Earth کے آفیشل ذرائع استعمال کریں۔":"Always use official Meta Earth resources for the latest information.";
+document.getElementById("back").textContent=urdu?"← واپس":"← Back";
+document.getElementById("guide").classList.add("active");
+document.getElementById("guide").scrollIntoView({behavior:"smooth"});
+}
+function closeGuide(){
+document.getElementById("guide").classList.remove("active");
+}
+</script>
+</body>
+</html>
